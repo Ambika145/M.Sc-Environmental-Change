@@ -7582,3 +7582,269 @@ body .mio_iframe_id iframe {
     padding: 14px 20px;
   }
 }
+
+/* === Text-only recognition cards (no badge artwork published) === */
+.recognition-grid .rec-card-text {
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  color: #fff;
+}
+
+.rec-card-text strong {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffe05a;
+}
+
+.rec-card-text span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* many cards: let the dots wrap on narrow screens */
+.recognition-dots {
+  flex-wrap: wrap;
+}
+
+/* === Recognition slider: 5 per screen (3 tablet, 1 phone), with dots === */
+.recognition-section {
+  min-height: 0 !important;
+  padding: 28px 0 24px !important;
+}
+
+.recognition-section .recognition-grid {
+  --rec-per-page: 5;
+  --rec-gap: 12px;
+  gap: var(--rec-gap) !important;
+  align-items: stretch !important;
+  padding: 10px 8px !important;
+  scrollbar-width: none;
+}
+
+.recognition-section .recognition-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.recognition-section .recognition-grid .rec-card {
+  flex: 0 0 calc((100% - (var(--rec-per-page) - 1) * var(--rec-gap)) / var(--rec-per-page)) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  padding: 10px !important;
+  scroll-snap-align: start !important;
+  container-type: inline-size;
+}
+
+.recognition-section .recognition-grid .rec-card img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+}
+
+.recognition-section .recognition-grid .rec-card-text {
+  gap: 10px;
+}
+
+.recognition-section .rec-card-text strong {
+  font-size: 15cqw;
+}
+
+.recognition-section .rec-card-text span {
+  font-size: 7cqw;
+  line-height: 1.35;
+}
+
+.recognition-section .rec-card-text small {
+  font-size: 5.5cqw;
+  font-weight: 600;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.recognition-section .recognition-dots {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: safe center;
+  position: relative;
+  max-width: min(100%, 240px);
+  margin: 10px auto 0;
+  padding: 4px 0;
+  overflow: hidden;
+  scroll-behavior: smooth;
+}
+
+.recognition-section .recognition-dots[hidden] {
+  display: none;
+}
+
+.recognition-section .recognition-dot {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 991px) {
+  .recognition-section .recognition-grid {
+    --rec-per-page: 3;
+  }
+}
+
+@media (max-width: 575px) {
+  .recognition-section .recognition-grid {
+    --rec-per-page: 1;
+  }
+}
+
+.recognition-section .recognition-dot {
+  background: #fff;
+  border: 1px solid #1a237e;
+}
+
+.recognition-section .recognition-dot.active {
+  background: #1a237e;
+}
+
+/* === Career Outcomes heading stays on one line === */
+.career-pathways-section .career-pathways-title {
+  max-width: none !important;
+  white-space: nowrap;
+}
+
+/* === Hero on phones/tablets: enquiry form sits directly under the image === */
+@media screen and (max-width: 991px) {
+  .hero-section .hero-main {
+    row-gap: 0;
+  }
+
+  .hero-section .hero-left {
+    margin-bottom: clamp(14px, 3vw, 24px);
+  }
+
+  .hero-section .hero-right {
+    margin-top: -1px !important; /* hides sub-pixel seams */
+  }
+}
+
+/* === Recognition slider on phones/tablets: no sliver of the next card, no half dots === */
+@media (max-width: 991px) {
+  .recognition-section .recognition-grid {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+
+  .recognition-section .recognition-dots {
+    --dot: 10px;
+    --dot-gap: 7px;
+    --dot-active: 24px;
+    gap: var(--dot-gap) !important;
+    /* exactly 11 dots: the active one plus 5 either side */
+    max-width: calc(var(--dot-active) + 10 * (var(--dot) + var(--dot-gap))) !important;
+  }
+
+  .recognition-section .recognition-dot {
+    box-sizing: border-box;
+    width: var(--dot) !important;
+    min-width: 0;
+    height: var(--dot) !important;
+    margin: 0;
+    padding: 0;
+    background: #fff !important;
+    transition: none;
+  }
+
+  .recognition-section .recognition-dot.active {
+    width: var(--dot-active) !important;
+    background: #1a237e !important;
+  }
+}
+
+/* === Tuition & financing: applicant switch, foreign-only schedule, JODO flyer === */
+.payment-options-block--first {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.tuition-total {
+  margin: 0 0 14px;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 600;
+  color: #fff;
+}
+
+.tuition-total strong {
+  color: #ffe600;
+  font-weight: 800;
+}
+
+.payment-switch {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.payment-switch-btn {
+  flex: 0 1 220px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+}
+
+.payment-switch-btn.active {
+  background: #fff;
+  color: #1a237e;
+}
+
+.payment-switch-btn:focus-visible,
+.jodo-btn:focus-visible {
+  outline: 3px solid #ffe600;
+  outline-offset: 2px;
+}
+
+.payment-options-block .payment-audience {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+
+.payment-audience[hidden] {
+  display: none !important;
+}
+
+.payment-schedule-title {
+  margin: 24px 0 12px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.jodo-cta {
+  margin-top: 24px;
+  text-align: center;
+}
+
+.jodo-btn {
+  min-height: 50px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffe600;
+  color: #1a237e;
+  font: inherit;
+  font-weight: 800;
+}
+
+#jodoModal .modal-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1a237e;
+}

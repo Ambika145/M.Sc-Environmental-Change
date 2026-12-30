@@ -142,52 +142,103 @@
     if (!grid || !dotsContainer) return;
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.rec-card'));
+    var perPage = 0;
+    var current = 0;
     var scrollTimer = null;
+    var resizeTimer = null;
 
-    function updateDots(index) {
-      var dots = dotsContainer.querySelectorAll('.recognition-dot');
+    // Set by CSS (--rec-per-page): 5 on desktop, 3 on tablet, 1 on phones.
+    function cardsPerPage() {
+      return parseInt(getComputedStyle(grid).getPropertyValue('--rec-per-page'), 10) || 5;
+    }
+
+    // The last page stops at the final card, so it is always full.
+    function pageLeft(page) {
+      var card = cards[page * perPage];
+      return Math.min(card.offsetLeft - cards[0].offsetLeft, grid.scrollWidth - grid.clientWidth);
+    }
+
+    function setActive(page) {
+      current = page;
+      var dots = dotsContainer.children;
       Array.prototype.forEach.call(dots, function (dot, i) {
-        var active = i === index;
+        var active = i === page;
         dot.classList.toggle('active', active);
         dot.setAttribute('aria-selected', active ? 'true' : 'false');
       });
+      // keep the active dot in view when there are many of them
+      var dot = dots[page];
+      if (dot) dotsContainer.scrollLeft = dot.offsetLeft - (dotsContainer.clientWidth - dot.offsetWidth) / 2;
     }
 
-    function scrollToCard(index) {
-      var card = cards[index];
-      if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-      updateDots(index);
-    }
-
-    function getNearestIndex() {
-      var left = grid.scrollLeft;
+    function nearestPage() {
       var nearest = 0;
       var minDist = Infinity;
-      cards.forEach(function (card, i) {
-        var dist = Math.abs(card.offsetLeft - left);
+      for (var i = 0; i < dotsContainer.children.length; i++) {
+        var dist = Math.abs(pageLeft(i) - grid.scrollLeft);
         if (dist < minDist) {
           minDist = dist;
           nearest = i;
         }
-      });
+      }
       return nearest;
     }
 
-    dotsContainer.innerHTML = '';
-    cards.forEach(function (_, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
-      dot.addEventListener('click', function () { scrollToCard(i); });
-      dotsContainer.appendChild(dot);
-    });
+    function build() {
+      var next = cardsPerPage();
+      if (next === perPage) return;
+      var firstCard = current * perPage;
+      perPage = next;
+      var pages = Math.ceil(cards.length / perPage);
+      dotsContainer.innerHTML = '';
+      dotsContainer.hidden = pages < 2;
+      for (var i = 0; i < pages; i++) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'recognition-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Show recognitions page ' + (i + 1) + ' of ' + pages);
+        dot.addEventListener('click', (function (page) {
+          return function () {
+            grid.scrollTo({ left: pageLeft(page), behavior: 'smooth' });
+            setActive(page);
+          };
+        })(i));
+        dotsContainer.appendChild(dot);
+      }
+      var page = Math.floor(firstCard / perPage);
+      grid.scrollLeft = pageLeft(page);
+      setActive(page);
+    }
 
     grid.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { updateDots(getNearestIndex()); }, 60);
+      scrollTimer = setTimeout(function () { setActive(nearestPage()); }, 100);
     }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 150);
+    });
+
+    build();
+  }
+
+  function initPaymentSwitch() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.payment-switch-btn'));
+
+    function select(button) {
+      buttons.forEach(function (btn) {
+        var active = btn === button;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = !active;
+      });
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () { select(btn); });
+    });
   }
 
   function initTuitionTabs() {
@@ -244,6 +295,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initFeaturesSlider();
     initFacultySlider();
+    initPaymentSwitch();
     initSkillsDots();
     initRecognitionDots();
     initTuitionTabs();
