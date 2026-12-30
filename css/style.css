@@ -7512,3 +7512,73 @@ body .mio_iframe_id iframe {
   min-height: 0 !important;
   max-height: none !important;
 }
+
+/* === Recognition cards: equal size + hover highlight === */
+.recognition-grid--many {
+  padding: 10px 8px 16px !important; /* room for the hover lift so it is not clipped */
+  scroll-padding-inline: 8px;
+}
+
+.recognition-grid .rec-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recognition-grid .rec-card:hover {
+    transform: scale(1.04);
+    border-color: #e0b866 !important;
+    box-shadow: 0 8px 14px rgba(26, 35, 126, 0.34) !important;
+    z-index: 3 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recognition-grid .rec-card {
+    transition: none;
+  }
+}
+
+/* === Need to know more: stacked order is heading, image, description, button === */
+@media screen and (max-width: 991px) {
+  .know-more-section .know-more-inner {
+    display: flex !important;
+    flex-direction: column;
+    gap: 16px !important;
+  }
+
+  .know-more-section .know-more-content {
+    display: contents;
+  }
+
+  .know-more-section .know-more-title {
+    order: 1;
+    margin: 0;
+    text-align: center;
+  }
+
+  .know-more-section .know-more-media {
+    order: 2;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  .know-more-section .know-more-lead,
+  .know-more-section .know-more-text {
+    order: 3;
+    max-width: 560px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .know-more-section .know-more-cta {
+    order: 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 460px !important;
+    min-height: 54px;
+    margin: 4px auto 0;
+    padding: 14px 20px;
+  }
+}
